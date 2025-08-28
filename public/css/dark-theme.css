@@ -1,0 +1,512 @@
+/* ===== TEMA OSCURO MODERNO PARA FILAMENT ===== */
+/* Colores neutros elegantes para tema oscuro */
+
+/* ===== VARIABLES CSS PARA TEMA OSCURO ===== */
+:root {
+    /* Colores base del tema oscuro */
+    --dark-bg-primary: #0a0a0a;
+    --dark-bg-secondary: #111111;
+    --dark-bg-tertiary: #1a1a1a;
+    --dark-bg-elevated: #222222;
+    --dark-bg-card: #1e1e1e;
+    
+    /* Colores de texto */
+    --dark-text-primary: #ff0000;
+    --dark-text-secondary: #e5e5e5;
+    --dark-text-tertiary: #a3a3a3;
+    --dark-text-muted: #737373;
+    
+    /* Colores de bordes */
+    --dark-border-primary: #333333;
+    --dark-border-secondary: #404040;
+    --dark-border-accent: #525252;
+    
+    /* Colores de acento neutros */
+    --dark-accent-primary: #6b7280;
+    --dark-accent-secondary: #9ca3af;
+    --dark-accent-tertiary: #d1d5db;
+    
+    /* Estados */
+    --dark-success: #10b981;
+    --dark-warning: #f59e0b;
+    --dark-danger: #ef4444;
+    --dark-info: #3b82f6;
+    
+    /* Sombras */
+    --dark-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --dark-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
+    --dark-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7);
+    --dark-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.8);
+}
+
+/* ===== APLICACIÓN DEL TEMA OSCURO ===== */
+body.dark {
+    background: linear-gradient(135deg, var(--dark-bg-primary) 0%, var(--dark-bg-secondary) 100%);
+    color: var(--dark-text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== SIDEBAR - TEMA OSCURO ===== */
+body.dark .fi-sidebar,
+body.dark [class*="fi-sidebar"] {
+    background: linear-gradient(180deg, var(--dark-bg-elevated) 0%, var(--dark-bg-card) 100%);
+    border-right: 1px solid var(--dark-border-primary);
+    box-shadow: var(--dark-shadow-lg);
+}
+
+/* Navegación del sidebar */
+body.dark .fi-sidebar-nav-item,
+body.dark [class*="fi-sidebar-nav-item"] {
+    background: transparent;
+    color: var(--dark-text-secondary);
+    border-radius: 12px;
+    margin: 0.25rem 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+body.dark .fi-sidebar-nav-item:hover,
+body.dark [class*="fi-sidebar-nav-item"]:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--dark-text-primary);
+    transform: translateX(5px);
+    border-color: var(--dark-border-accent);
+}
+
+body.dark .fi-sidebar-nav-item.is-active,
+body.dark [class*="fi-sidebar-nav-item"].is-active {
+    background: linear-gradient(135deg, var(--dark-accent-primary), var(--dark-accent-secondary));
+    color: var(--dark-text-primary);
+    box-shadow: var(--dark-shadow-md);
+    border-color: var(--dark-accent-secondary);
+}
+
+/* Labels del sidebar */
+body.dark .fi-sidebar-nav-item-label,
+body.dark [class*="fi-sidebar-nav-item-label"] {
+    color: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Iconos del sidebar */
+body.dark .fi-sidebar-nav-item-icon,
+body.dark [class*="fi-sidebar-nav-item-icon"] {
+    color: inherit;
+    width: 1.25rem;
+    height: 1.25rem;
+    opacity: 0.9;
+}
+
+/* Header del sidebar */
+body.dark .fi-sidebar-header,
+body.dark [class*="fi-sidebar-header"] {
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--dark-border-primary);
+    padding: 1.5rem;
+}
+
+body.dark .fi-sidebar-header-logo,
+body.dark [class*="fi-sidebar-header-logo"] {
+    color: var(--dark-text-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== CONTENIDO PRINCIPAL - TEMA OSCURO ===== */
+body.dark .fi-main,
+body.dark [class*="fi-main"] {
+    background: linear-gradient(135deg, var(--dark-bg-secondary) 0%, var(--dark-bg-tertiary) 100%);
+    backdrop-filter: blur(20px);
+}
+
+/* ===== FORMULARIOS - TEMA OSCURO ===== */
+body.dark .fi-forms-field-wrapper,
+body.dark [class*="fi-forms-field-wrapper"] {
+    margin-bottom: 1.5rem;
+}
+
+body.dark .fi-forms-field-wrapper-label,
+body.dark [class*="fi-forms-field-wrapper-label"] {
+    color: var(--dark-text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* ===== INPUTS - TEMA OSCURO ===== */
+body.dark .fi-forms-text-input-component input,
+body.dark .fi-forms-select-input-component select,
+body.dark .fi-forms-textarea-input-component textarea,
+body.dark [class*="fi-forms-text-input-component"] input,
+body.dark [class*="fi-forms-select-input-component"] select,
+body.dark [class*="fi-forms-textarea-input-component"] textarea {
+    background: var(--dark-bg-card);
+    border: 2px solid var(--dark-border-primary);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--dark-shadow-sm);
+    width: 100%;
+    color: var(--dark-text-primary);
+}
+
+body.dark .fi-forms-text-input-component input:focus,
+body.dark .fi-forms-select-input-component select:focus,
+body.dark .fi-forms-textarea-input-component textarea:focus,
+body.dark [class*="fi-forms-text-input-component"] input:focus,
+body.dark [class*="fi-forms-select-input-component"] select:focus,
+body.dark [class*="fi-forms-textarea-input-component"] textarea:focus {
+    border-color: var(--dark-accent-primary);
+    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.2);
+    outline: none;
+    transform: translateY(-1px);
+    background: var(--dark-bg-elevated);
+}
+
+/* Placeholder para inputs */
+body.dark .fi-forms-text-input-component input::placeholder,
+body.dark .fi-forms-select-input-component select::placeholder,
+body.dark .fi-forms-textarea-input-component textarea::placeholder,
+body.dark [class*="fi-forms-text-input-component"] input::placeholder,
+body.dark [class*="fi-forms-select-input-component"] select::placeholder,
+body.dark [class*="fi-forms-textarea-input-component"] textarea::placeholder {
+    color: var(--dark-text-muted);
+    opacity: 0.7;
+}
+
+/* ===== BOTONES - TEMA OSCURO ===== */
+body.dark .fi-btn-primary,
+body.dark [class*="fi-btn-primary"] {
+    background: linear-gradient(135deg, var(--dark-accent-primary), var(--dark-accent-secondary));
+    color: var(--dark-text-primary);
+    box-shadow: var(--dark-shadow-md);
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--dark-border-accent);
+}
+
+body.dark .fi-btn-primary:hover,
+body.dark [class*="fi-btn-primary"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--dark-shadow-lg);
+    background: linear-gradient(135deg, var(--dark-accent-secondary), var(--dark-accent-tertiary));
+}
+
+body.dark .fi-btn-secondary,
+body.dark [class*="fi-btn-secondary"] {
+    background: var(--dark-bg-card);
+    color: var(--dark-text-secondary);
+    border: 2px solid var(--dark-border-primary);
+    box-shadow: var(--dark-shadow-sm);
+}
+
+body.dark .fi-btn-secondary:hover,
+body.dark [class*="fi-btn-secondary"]:hover {
+    background: var(--dark-bg-elevated);
+    color: var(--dark-text-primary);
+    border-color: var(--dark-border-accent);
+    transform: translateY(-1px);
+}
+
+body.dark .fi-btn-danger,
+body.dark [class*="fi-btn-danger"] {
+    background: linear-gradient(135deg, var(--dark-danger), #f87171);
+    color: var(--dark-text-primary);
+    box-shadow: var(--dark-shadow-md);
+}
+
+body.dark .fi-btn-danger:hover,
+body.dark [class*="fi-btn-danger"]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--dark-shadow-lg);
+}
+
+/* ===== CARDS - TEMA OSCURO ===== */
+body.dark .fi-card,
+body.dark [class*="fi-card"] {
+    background: var(--dark-bg-card);
+    border-radius: 16px;
+    box-shadow: var(--dark-shadow-lg);
+    border: 1px solid var(--dark-border-primary);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.dark .fi-card:hover,
+body.dark [class*="fi-card"]:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--dark-shadow-xl);
+    border-color: var(--dark-border-accent);
+}
+
+body.dark .fi-card-header,
+body.dark [class*="fi-card-header"] {
+    background: linear-gradient(135deg, var(--dark-accent-primary), var(--dark-accent-secondary));
+    color: var(--dark-text-primary);
+    padding: 1.5rem;
+    border: none;
+}
+
+body.dark .fi-card-content,
+body.dark [class*="fi-card-content"] {
+    padding: 1.5rem;
+    color: var(--dark-text-secondary);
+}
+
+/* ===== TABLAS - TEMA OSCURO ===== */
+body.dark .fi-tables-table,
+body.dark [class*="fi-tables-table"] {
+    background: var(--dark-bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--dark-shadow-lg);
+    border: 1px solid var(--dark-border-primary);
+}
+
+body.dark .fi-tables-table thead,
+body.dark [class*="fi-tables-table"] thead {
+    background: linear-gradient(135deg, var(--dark-accent-primary), var(--dark-accent-secondary));
+}
+
+body.dark .fi-tables-table th,
+body.dark [class*="fi-tables-table"] th {
+    color: var(--dark-text-primary);
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+body.dark .fi-tables-table td,
+body.dark [class*="fi-tables-table"] td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--dark-border-primary);
+    color: var(--dark-text-secondary);
+}
+
+body.dark .fi-tables-table tbody tr:hover,
+body.dark [class*="fi-tables-table"] tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== MODALES - TEMA OSCURO ===== */
+body.dark .fi-modal,
+body.dark [class*="fi-modal"] {
+    background: var(--dark-bg-card);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: var(--dark-shadow-xl);
+    border: 1px solid var(--dark-border-primary);
+}
+
+body.dark .fi-modal-header,
+body.dark [class*="fi-modal-header"] {
+    background: linear-gradient(135deg, var(--dark-accent-primary), var(--dark-accent-secondary));
+    color: var(--dark-text-primary);
+    padding: 1.5rem;
+    border-radius: 20px 20px 0 0;
+    border: none;
+}
+
+body.dark .fi-modal-content,
+body.dark [class*="fi-modal-content"] {
+    padding: 2rem;
+    color: var(--dark-text-secondary);
+}
+
+/* ===== BADGES - TEMA OSCURO ===== */
+body.dark .fi-badge,
+body.dark [class*="fi-badge"] {
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+body.dark .fi-badge-success,
+body.dark [class*="fi-badge-success"] {
+    background: linear-gradient(135deg, var(--dark-success), #34d399);
+    color: var(--dark-text-primary);
+}
+
+body.dark .fi-badge-warning,
+body.dark [class*="fi-badge-warning"] {
+    background: linear-gradient(135deg, var(--dark-warning), #fbbf24);
+    color: var(--dark-text-primary);
+}
+
+body.dark .fi-badge-danger,
+body.dark [class*="fi-badge-danger"] {
+    background: linear-gradient(135deg, var(--dark-danger), #f87171);
+    color: var(--dark-text-primary);
+}
+
+body.dark .fi-badge-info,
+body.dark [class*="fi-badge-info"] {
+    background: linear-gradient(135deg, var(--dark-info), #60a5fa);
+    color: var(--dark-text-primary);
+}
+
+/* ===== HEADER - TEMA OSCURO ===== */
+body.dark .fi-header,
+body.dark [class*="fi-header"] {
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--dark-border-primary);
+    box-shadow: var(--dark-shadow-md);
+}
+
+body.dark .fi-header .fi-header-heading,
+body.dark [class*="fi-header"] [class*="fi-header-heading"] {
+    color: var(--dark-text-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* ===== ALERTAS - TEMA OSCURO ===== */
+body.dark .fi-alert,
+body.dark [class*="fi-alert"] {
+    background: var(--dark-bg-card);
+    border: 1px solid var(--dark-border-primary);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    color: var(--dark-text-secondary);
+}
+
+body.dark .fi-alert-success,
+body.dark [class*="fi-alert-success"] {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: var(--dark-success);
+    color: #a7f3d0;
+}
+
+body.dark .fi-alert-warning,
+body.dark [class*="fi-alert-warning"] {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: var(--dark-warning);
+    color: #fde68a;
+}
+
+body.dark .fi-alert-danger,
+body.dark [class*="fi-alert-danger"] {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--dark-danger);
+    color: #fca5a5;
+}
+
+body.dark .fi-alert-info,
+body.dark [class*="fi-alert-info"] {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--dark-info);
+    color: #93c5fd;
+}
+
+/* ===== SCROLLBAR - TEMA OSCURO ===== */
+body.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body.dark ::-webkit-scrollbar-track {
+    background: var(--dark-bg-secondary);
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+    background: var(--dark-border-primary);
+    border-radius: 4px;
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-border-accent);
+}
+
+/* ===== ANIMACIONES - TEMA OSCURO ===== */
+@keyframes dark-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.dark .fi-card,
+body.dark .fi-modal,
+body.dark [class*="fi-card"],
+body.dark [class*="fi-modal"] {
+    animation: dark-fade-in 0.3s ease-out;
+}
+
+/* ===== INDICADOR DE TEMA OSCURO ===== */
+body.dark::before {
+    content: '🌙 Tema Oscuro Elegante' !important;
+    position: fixed !important;
+    top: 10px !important;
+    right: 10px !important;
+    background: linear-gradient(135deg, var(--dark-accent-primary), var(--dark-accent-secondary)) !important;
+    color: var(--dark-text-primary) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    z-index: 9999 !important;
+    box-shadow: var(--dark-shadow-md) !important;
+    border: 1px solid var(--dark-border-accent) !important;
+}
+
+/* ===== EFECTOS ESPECIALES - TEMA OSCURO ===== */
+body.dark .fi-sidebar-nav-item::before,
+body.dark [class*="fi-sidebar-nav-item"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+body.dark .fi-sidebar-nav-item:hover::before,
+body.dark [class*="fi-sidebar-nav-item"]:hover::before {
+    left: 100%;
+}
+
+/* ===== RESPONSIVE - TEMA OSCURO ===== */
+@media (max-width: 768px) {
+    body.dark .fi-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    body.dark .fi-sidebar.open {
+        transform: translateX(0);
+    }
+    
+    body.dark .fi-modal {
+        margin: 1rem;
+        max-width: calc(100vw - 2rem);
+    }
+    
+    body.dark .fi-tables-table {
+        font-size: 0.85rem;
+    }
+    
+    body.dark .fi-tables-table th,
+    body.dark .fi-tables-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}

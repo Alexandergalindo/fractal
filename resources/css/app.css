@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Solo el modal con clase .chat-modal-wrapper se mueve */
+.filament-modal-wrapper > .chat-modal-wrapper {
+  /* Aquí el selector asume que Filament coloca tu modal dentro de .filament-modal-wrapper */
+  position: static !important;   /* reset si Filament lo hizo fixed */
+  margin:    0        !important; /* quita márgenes centrarores */
+}
+
+/* Ahora re-alínea el wrapper global para que lo "pegue" abajo-derecha */
+.filament-modal-wrapper {
+  justify-content: flex-end !important;
+  align-items:   flex-end !important;
+  padding:       1rem     !important;
+}
