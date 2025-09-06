@@ -1,0 +1,75 @@
+/* =========================================================
+   filament-test.css
+   Tema CLARO separado (verde lima / esmeralda)
+   ========================================================= */
+
+/* Paleta clara */
+:root,
+html:not(.dark) {
+  --light-bg-primary: #e3e2e28f;    /* fondo base */
+  --light-bg-secondary: #ffffff;          /* tarjetas/inputs */
+  --light-text-primary: #0f172a;
+  --light-text-secondary: #334155;
+
+  --light-accent-primary: #ffffff;        /* esmeralda */
+  --light-accent-secondary: #ffffff;
+
+  --light-border-primary: #e5e7eb;
+
+  /* extras para efectos */
+  --light-sidebar-grad-1: #82cc0e;        /* verde lima */
+  --light-sidebar-grad-2: #82cc0e;   /* lima -> esmeralda */
+}
+
+/* Sidebar con gradiente lima */
+html:not(.dark) .fi-sidebar {
+  background: linear-gradient(180deg,
+    var(--light-sidebar-grad-1) 0%,
+    var(--light-sidebar-grad-2) 100%) !important;
+  border-right: 1px solid rgba(0,0,0,.08);
+}
+
+html:not(.dark) .fi-sidebar .fi-sidebar-item a {
+  color: #ffffff;
+}
+html:not(.dark) .fi-sidebar .fi-sidebar-item a:hover {
+  background: rgba(255,255,255,.12);
+  color: #ffffff;
+}
+html:not(.dark) .fi-sidebar .fi-sidebar-item.fi-active > a,
+html:not(.dark) .fi-sidebar .fi-sidebar-item a[aria-current="page"] {
+  background: rgb(255, 255, 255);
+  box-shadow: inset 0 0 0 1px var(--light-accent-primary);
+  color: #ffffff;
+}
+
+/* Headers / tablas con sutil gradiente */
+html:not(.dark) .fi-ta-header,
+html:not(.dark) .fi-table thead tr {
+  background: linear-gradient(90deg, #f1f5f9 0%, #eef2ff 100%);
+}
+
+/* Botones primarios en claro: gradiente */
+html:not(.dark) .fi-btn-primary {
+  background-image: linear-gradient(135deg, #10b981 0%, #34d399 100%) !important;
+  border: none !important;
+}
+html:not(.dark) .fi-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+/* Cards: cristalino claro */
+html:not(.dark) .fi-card {
+  background: rgba(255,255,255,.85);
+  backdrop-filter: saturate(160%) blur(6px);
+}
+
+/* Indicador visual del tema (esquina sup.) */
+html:not(.dark)::after {
+  content: "🎨 Claro";
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #ffffff;
+}
+
+  

@@ -94,7 +94,7 @@
         @else
             <script>
                 const loadDarkMode = () => {
-                    window.theme = localStorage.getItem('theme') ?? @js(filament()->getDefaultThemeMode()->value)
+                    window.theme = localStorage.getItem('theme') ?? '{{ filament()->getDefaultThemeMode()->value }}'
 
                     if (
                         window.theme === 'dark' ||
@@ -130,7 +130,9 @@
     >
         {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::BODY_START, scopes: $livewire->getRenderHookScopes()) }}
 
-        {{ $slot }}
+        <div class="responsive-table-container">
+            {{ $slot }}
+        </div>
 
         @livewire(Filament\Livewire\Notifications::class)
 
@@ -196,10 +198,10 @@
         }
 
         // ID del usuario actual para evitar marcar sus propios envíos
-        window.currentUserId = {{ auth()->id() }};
+        window.currentUserId = {!! auth()->id() !!};
 
         // 1) Si no existe globalChatClientIds o está vacío, no suscribimos nada.
-        const clientIds = @json($globalChatClientIds ?? []);
+        const clientIds = {!! json_encode($globalChatClientIds ?? []) !!};
         if (!Array.isArray(clientIds) || clientIds.length === 0) {
             console.log('ℹ️ El usuario no tiene chats previos o globalChatClientIds está vacío.');
             return;

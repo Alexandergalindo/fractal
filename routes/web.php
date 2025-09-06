@@ -4,30 +4,18 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\ClienteDocumentacionController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingController;
 
 use App\Http\Livewire\ClienteDocumentacion;
 use App\Models\Cliente;
 use App\Models\Imagenes;
 use App\Http\Livewire\ClienteDocumentacionStandalone;
 
-
-
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\UserController;
-
 // routes/web.php
 BeyondCode\LaravelWebSockets\Statistics\Http\Middleware\Authorize::class;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 Route::get('/', function () {
     return view('welcome');
@@ -90,13 +78,10 @@ Route::get('/phpinfo', function () {
 Route::post('/clientes/{cliente}/documentacion', [ClienteDocumentacionController::class, 'store'])
     ->name('clientes.documentacion.store');
 
-
-
-
 Route::get('/cliente/{cliente}/documentacion', ClienteDocumentacionStandalone::class)
     ->name('cliente.documentacion');
 
-    // Solo usuarios autenticados con el permiso "reports.view"
+// Solo usuarios autenticados con el permiso "reports.view"
 Route::get('/reporte', [ReportController::class, 'index'])
     ->middleware(['auth','permission:reports.view'])
     ->name('reporte');
@@ -104,3 +89,29 @@ Route::get('/reporte', [ReportController::class, 'index'])
 // CRUD de usuarios solo para rol "admin"
 Route::resource('users', UserController::class)
     ->middleware(['auth', 'role:admin']);
+
+// ===== NUEVAS RUTAS PARA EL FRONTEND PERSONALIZADO =====
+Route::middleware(['auth'])->group(function () {
+    // Dashboard personalizado
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    
+    // Clientes (nuevo controlador)
+    Route::resource('clients', ClientController::class);
+    
+    // Configuración
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+    Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+    
+    // Rutas adicionales
+    Route::get('/privacy', function () {
+        return view('pages.privacy');
+    })->name('privacy');
+    
+    Route::get('/terms', function () {
+        return view('pages.terms');
+    })->name('terms');
+    
+    Route::get('/support', function () {
+        return view('pages.support');
+    })->name('support');
+});

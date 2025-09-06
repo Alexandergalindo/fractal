@@ -11,7 +11,6 @@ use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -31,21 +30,21 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->authGuard('web') // 👈 explícito
+            ->authGuard('web')
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Emerald,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
                 Pages\Dashboard::class,
             ])
-           ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
+            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 \Filament\Widgets\AccountWidget::class,
                 \Filament\Widgets\FilamentInfoWidget::class,
+                \App\Filament\Widgets\ThemeToggleWidget::class,
             ])
-
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -67,9 +66,13 @@ class AdminPanelProvider extends PanelProvider
                 \App\Filament\Resources\ClienteResource::class,
             ])
             ->assets([
+                // CSS personalizado principal
                 Css::make('custom-styles', asset('css/custom.css')),
-                Css::make('filament-test', asset('css/filament-test.css')),
-                Css::make('dark-theme', asset('css/dark-theme.css')),
+                // CSS personalizado para Filament
+                Css::make('filament-custom', asset('css/filament-custom.css')),
+                // CSS para fuente Poppins
+                Css::make('poppins-font', asset('css/poppins-font.css')),
+                // JavaScript de la aplicación
                 Js::make('app-scripts', Vite::asset('resources/js/app.js')),
             ]);
     }
